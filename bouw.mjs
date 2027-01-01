@@ -29,8 +29,7 @@ gegevens.boekingslink ??= '';
 if (gegevens.boekingslink && !gegevens.boekingslink.startsWith('https://calendar.google.com/calendar/appointments/')) {
   fout('De boekingslink moet beginnen met https://calendar.google.com/calendar/appointments/');
 }
-// Meulebeke hoort sinds 2025 bij Tielt en heeft dus geen eigen vlak op de kaart, maar mag wel in de lijst.
-const bekend = new Set(['Meulebeke', ...grenzen.features.map((g) => g.properties.naam)]);
+const bekend = new Set(grenzen.features.map((g) => g.properties.naam));
 for (const naam of werkgebied.gemeenten) {
   if (!bekend.has(naam)) fout(`Gemeente "${naam}" is niet bekend op de kaart.`);
 }
