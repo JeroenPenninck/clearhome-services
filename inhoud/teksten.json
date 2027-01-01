@@ -1,0 +1,37 @@
+{
+  "google": {
+    "titel": "ClearHome Services | Woning leegmaken in regio Dentergem",
+    "omschrijving": "Woning, appartement, garage, kelder of zolder leegmaken? ClearHome Services ontruimt, sorteert, voert af en maakt schoon. Gratis plaatsbezoek en vrijblijvende offerte."
+  },
+  "intro": {
+    "titel": "Van leegmaken tot proper opleveren",
+    "alineas": [
+      "Een woning, appartement, garage, kelder of zolder leeg te maken? Wij ontruimen, sorteren, voeren af en maken schoon. U hoeft nergens naar om te kijken.",
+      "We komen eerst gratis langs en maken een vrijblijvende offerte. Zo weet u vooraf waar u aan toe bent."
+    ]
+  },
+  "diensten": {
+    "titel": "Zo pakken we het aan",
+    "stappen": [
+      {
+        "icoon": "doos",
+        "titel": "Ontruimen en leegmaken",
+        "tekst": "Woningen, appartementen, garages, kelders en zolders. Wij dragen alles naar buiten."
+      },
+      {
+        "icoon": "sorteer",
+        "titel": "Sorteren en afvoeren",
+        "tekst": "Herbruikbare goederen houden we apart van het afval. Daarna voeren we alles af."
+      },
+      {
+        "icoon": "borstel",
+        "titel": "Schoonmaken en opleveren",
+        "tekst": "We laten de ruimte netjes achter, klaar voor verkoop, verhuur of oplevering."
+      }
+    ]
+  },
+  "afspraak": {
+    "titel": "Plan een gratis plaatsbezoek",
+    "tekst": "We bekijken samen wat er weg moet en maken daarna een offerte op maat. U zit nergens aan vast."
+  }
+}

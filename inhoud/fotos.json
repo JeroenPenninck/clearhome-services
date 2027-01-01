@@ -1,0 +1,44 @@
+{
+  "bovenaan": {
+    "ruimte": "woonkamer",
+    "bijschrift": "Voorbeeldfoto's. Sleep om te vergelijken.",
+    "voor": {
+      "foto": "/inhoud/fotos/woonkamer-voor.webp",
+      "beschrijving": "Rommelige woonkamer vol oude spullen"
+    },
+    "na": {
+      "foto": "/inhoud/fotos/woonkamer-na.webp",
+      "beschrijving": "Lege, propere woonkamer met houten vloer"
+    }
+  },
+  "galerij": {
+    "titel": "Voor en na",
+    "tekst": "Dit zijn voorbeeldfoto's van verschillende ruimtes, geen eigen werk. Foto's van onze eerste opdrachten volgen.",
+    "paren": [
+      {
+        "ruimte": "kamer",
+        "bijschrift": "Kamer (voorbeeld)",
+        "voor": {
+          "foto": "/inhoud/fotos/kamer-voor.webp",
+          "beschrijving": "Kamer vol apparatuur, kabels en meubels"
+        },
+        "na": {
+          "foto": "/inhoud/fotos/kamer-na.webp",
+          "beschrijving": "Lege kamer met propere vloer"
+        }
+      },
+      {
+        "ruimte": "zolder",
+        "bijschrift": "Zolder en berging (voorbeeld)",
+        "voor": {
+          "foto": "/inhoud/fotos/zolder-voor.webp",
+          "beschrijving": "Houten berging vol rommel"
+        },
+        "na": {
+          "foto": "/inhoud/fotos/zolder-na.webp",
+          "beschrijving": "Lege, lichte zolder"
+        }
+      }
+    ]
+  }
+}

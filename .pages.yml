@@ -1,0 +1,323 @@
+# Instellingen voor Pages CMS (https://app.pagescms.org): welke inhoud online bewerkt kan worden.
+media:
+  - name: fotos
+    label: Foto's
+    input: inhoud/fotos
+    output: /inhoud/fotos
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 15MB
+
+settings:
+  content:
+    merge: true
+
+components:
+  foto:
+    type: object
+    fields:
+      - name: foto
+        label: Foto
+        type: image
+        required: true
+        description: Liggende foto. Hij wordt automatisch verkleind en bijgesneden (verhouding 3:2).
+      - name: beschrijving
+        label: Wat is er te zien?
+        type: string
+        required: true
+        description: Voor blinde bezoekers en Google, bv. "Lege garage met propere vloer".
+
+content:
+  - name: fotos
+    label: Voor en na
+    type: file
+    path: inhoud/fotos.json
+    operations: false
+    fields:
+      - name: bovenaan
+        label: Foto's bovenaan de pagina
+        type: object
+        fields: &paar
+          - name: ruimte
+            label: Ruimte
+            type: string
+            required: true
+            description: In één woord, bv. "garage".
+          - name: bijschrift
+            label: Bijschrift
+            type: string
+          - name: voor
+            label: Voor
+            component: foto
+          - name: na
+            label: Na
+            component: foto
+      - name: galerij
+        label: Galerij
+        type: object
+        fields:
+          - name: titel
+            label: Titel
+            type: string
+            required: true
+          - name: tekst
+            label: Tekst
+            type: text
+            required: true
+          - name: paren
+            label: Fotoparen
+            type: object
+            list:
+              min: 1
+              collapsible:
+                collapsed: true
+                summary: "{index}. {ruimte}"
+            fields: *paar
+
+  - name: teksten
+    label: Teksten
+    type: file
+    path: inhoud/teksten.json
+    operations: false
+    fields:
+      - name: intro
+        label: Intro bovenaan
+        type: object
+        fields:
+          - name: titel
+            label: Titel
+            type: string
+            required: true
+          - name: alineas
+            label: Alinea's
+            type: text
+            required: true
+            list:
+              min: 1
+              max: 3
+      - name: diensten
+        label: Diensten
+        type: object
+        fields:
+          - name: titel
+            label: Titel
+            type: string
+            required: true
+          - name: stappen
+            label: Stappen
+            type: object
+            list:
+              min: 3
+              max: 3
+              collapsible:
+                collapsed: true
+                summary: "{index}. {titel}"
+            fields:
+              - name: titel
+                label: Titel
+                type: string
+                required: true
+              - name: tekst
+                label: Tekst
+                type: text
+                required: true
+              - name: icoon
+                label: Tekening
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: doos, label: Doos }
+                    - { value: sorteer, label: Sorteren }
+                    - { value: borstel, label: Borstel }
+      - name: afspraak
+        label: Afspraak
+        type: object
+        fields:
+          - name: titel
+            label: Titel
+            type: string
+            required: true
+          - name: tekst
+            label: Tekst
+            type: text
+            required: true
+      - name: google
+        label: Google
+        type: object
+        fields:
+          - name: titel
+            label: Titel in Google
+            type: string
+            required: true
+            description: Liefst korter dan 60 tekens.
+          - name: omschrijving
+            label: Omschrijving in Google
+            type: text
+            required: true
+            description: Liefst korter dan 160 tekens.
+
+  - name: werkgebied
+    label: Werkgebied
+    type: file
+    path: inhoud/werkgebied.json
+    operations: false
+    fields:
+      - name: gemeenten
+        label: Gemeenten
+        type: select
+        required: true
+        description: Deze gemeenten staan in de lijst en kleuren groen op de kaart. Dentergem is altijd groen. Meulebeke kleurt mee met Tielt.
+        options:
+          multiple: true
+          min: 1
+          values:
+            - "Aalter"
+            - "Anzegem"
+            - "Ardooie"
+            - "Assenede"
+            - "Avelgem"
+            - "Beernem"
+            - "Brakel"
+            - "Brugge"
+            - "Celles"
+            - "Damme"
+            - "Deerlijk"
+            - "Deinze"
+            - "Destelbergen"
+            - "Eeklo"
+            - "Elzele"
+            - "Evergem"
+            - "Frasnes-lez-Anvaing"
+            - "Gavere"
+            - "Gent"
+            - "Harelbeke"
+            - "Hooglede"
+            - "Horebeke"
+            - "Ichtegem"
+            - "Ingelmunster"
+            - "Izegem"
+            - "Jabbeke"
+            - "Kaprijke"
+            - "Kluisbergen"
+            - "Kortemark"
+            - "Kortrijk"
+            - "Kruisem"
+            - "Kuurne"
+            - "Laarne"
+            - "Ledegem"
+            - "Lendelede"
+            - "Lichtervelde"
+            - "Lievegem"
+            - "Lochristi"
+            - "Maarkedal"
+            - "Maldegem"
+            - "Menen"
+            - "Merelbeke-Melle"
+            - "Meulebeke"
+            - "Moeskroen"
+            - "Mont-de-l'Enclus"
+            - "Moorslede"
+            - "Nazareth-De Pinte"
+            - "Oosterzele"
+            - "Oostkamp"
+            - "Oostrozebeke"
+            - "Oudenaarde"
+            - "Pecq"
+            - "Pittem"
+            - "Roeselare"
+            - "Ronse"
+            - "Ruiselede"
+            - "Sint-Laureins"
+            - "Sint-Lievens-Houtem"
+            - "Sint-Martens-Latem"
+            - "Spiere-Helkijn"
+            - "Staden"
+            - "Steenput"
+            - "Tielt"
+            - "Torhout"
+            - "Vloesberg"
+            - "Waregem"
+            - "Wervik"
+            - "Wetteren"
+            - "Wevelgem"
+            - "Wielsbeke"
+            - "Wingene"
+            - "Wortegem-Petegem"
+            - "Zedelgem"
+            - "Zonnebeke"
+            - "Zottegem"
+            - "Zulte"
+            - "Zwalm"
+            - "Zwevegem"
+
+  - name: gegevens
+    label: Bedrijfsgegevens
+    type: file
+    path: inhoud/gegevens.json
+    operations: false
+    fields:
+      - name: telefoon
+        label: Telefoon en WhatsApp
+        type: string
+        required: true
+        pattern:
+          regex: "^0[0-9]([ ./]?[0-9]){7,8}$"
+          message: Schrijf het nummer zoals 0491 75 40 42
+      - name: email
+        label: E-mail
+        type: string
+        required: true
+        pattern:
+          regex: "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+          message: Vul een geldig e-mailadres in
+      - name: boekingslink
+        label: Link naar de Google-boekingspagina
+        type: string
+        description: De lange link uit Google Agenda. Leeg laten toont knoppen voor WhatsApp en e-mail.
+        pattern:
+          regex: "^(https://calendar\\.google\\.com/calendar/appointments/\\S+)?$"
+          message: De link moet beginnen met https://calendar.google.com/calendar/appointments/
+      - name: facebook
+        label: Facebook
+        type: object
+        fields: &kanaal
+          - name: naam
+            label: Naam
+            type: string
+            required: true
+          - name: link
+            label: Link
+            type: string
+            required: true
+            pattern:
+              regex: "^https://\\S+$"
+              message: De link moet beginnen met https://
+      - name: instagram
+        label: Instagram
+        type: object
+        fields: *kanaal
+      - name: straat
+        label: Straat en nummer
+        type: string
+        required: true
+      - name: postcode
+        label: Postcode
+        type: string
+        required: true
+      - name: gemeente
+        label: Gemeente
+        type: string
+        required: true
+      - name: ondernemingsnummer
+        label: Ondernemingsnummer
+        type: string
+        required: true
+      - name: vestigingsnummer
+        label: Vestigingsnummer
+        type: string
+        required: true
+      - name: btwnummer
+        label: Btw-nummer
+        type: string
+        description: Leeg laten zolang het niet actief is.
