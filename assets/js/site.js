@@ -50,36 +50,31 @@ if (window.L) {
   L.circle(middelpunt, { radius: straalKm * 1000, color: '#37800f', weight: 3, fill: false }).addTo(kaart);
   window.addEventListener('resize', passend);
 
-  // Alles buiten de cirkel lichter maken
-  const [lat, lon] = middelpunt;
-  const rand = Array.from({ length: 180 }, (_, i) => {
-    const hoek = (i * 2 * Math.PI) / 180;
-    const graden = straalKm / 111.195;
-    return [lat + graden * Math.sin(hoek), lon + (graden * Math.cos(hoek)) / Math.cos((lat * Math.PI) / 180)];
-  });
-  L.polygon([[[40, -20], [40, 30], [60, 30], [60, -20]], rand], {
-    stroke: false, fillColor: '#fff', fillOpacity: 0.62, interactive: false,
-  }).addTo(kaart);
-
   L.circleMarker(middelpunt, { radius: 7, color: '#fff', weight: 2, fillColor: '#071f38', fillOpacity: 1, interactive: false })
     .bindTooltip('Dentergem', { permanent: true, direction: 'right', offset: [6, 0] })
     .addTo(kaart);
 
-  // Gemeentegrenzen; de naam verschijnt bij aanwijzen of aantikken
-  const gewoon = { color: '#071f38', weight: innerWidth < 740 ? 0.7 : 1.25, opacity: 0.65, fillColor: '#37800f', fillOpacity: 0 };
-  kaart.createPane('grenzen').style.zIndex = 390; // onder de cirkel en het witte masker
+  // Gemeenten: groen als hun midden binnen de straal ligt; de naam verschijnt bij aanwijzen of aantikken
+  const dikte = innerWidth < 740 ? 0.7 : 1.25;
+  const inBereik = { color: '#071f38', weight: dikte, opacity: 0.7, fillColor: '#37800f', fillOpacity: 0.38 };
+  const buitenBereik = { color: '#071f38', weight: dikte, opacity: 0.25, fillOpacity: 0 };
+  kaart.createPane('grenzen').style.zIndex = 390; // onder de cirkel
   fetch('assets/gemeenten.json')
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`Gemeentegrenzen: HTTP ${r.status}`))))
     .then((data) => {
       L.geoJSON(data, {
         pane: 'grenzen',
-        style: gewoon,
         onEachFeature: (gemeente, laag) => {
-          laag.bindTooltip(gemeente.properties.naam, { sticky: true });
-          laag.on({
-            mouseover: () => laag.setStyle({ fillOpacity: 0.25 }),
-            mouseout: () => laag.setStyle(gewoon),
-          });
+          const { naam } = gemeente.properties;
+          const binnen = laag.getBounds().getCenter().distanceTo(middelpunt) <= straalKm * 1000;
+          laag.setStyle(binnen ? inBereik : buitenBereik);
+          laag.bindTooltip(binnen ? naam : `${naam} (buiten ons werkgebied)`, { sticky: true });
+          if (binnen) {
+            laag.on({
+              mouseover: () => laag.setStyle({ fillOpacity: 0.6 }),
+              mouseout: () => laag.setStyle(inBereik),
+            });
+          }
         },
       }).addTo(kaart);
     })
