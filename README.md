@@ -34,4 +34,4 @@ Overschrijf de bestanden `*-voor.webp` en `*-na.webp` in `assets/img` (verhoudin
 - Kaart: [Leaflet](https://leafletjs.com) 1.9.4 en [OpenStreetMap](https://www.openstreetmap.org/copyright).
 - Gemeentegrenzen: `assets/gemeenten.json`, vereenvoudigd uit OpenStreetMap (ODbL).
 - Lettertype: Alegreya Sans (SIL Open Font License).
-- Logo: uitgeknipt uit een Instagram-post. Vervang `logo.webp` en `logo-licht.webp` als er een origineel bestand is.
+- Logo: `logo.webp` en `logo-licht.webp` (voor donkere achtergrond) komen uit het officiële ronde logo, zonder de cirkel.
