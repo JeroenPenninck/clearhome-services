@@ -48,16 +48,18 @@ if (window.L) {
   const passend = () => kaart.fitBounds(L.latLng(middelpunt).toBounds(straalKm * 2000), { padding: [12, 12] });
   passend();
   L.circle(middelpunt, { radius: straalKm * 1000, color: '#37800f', weight: 3, fill: false }).addTo(kaart);
-  window.addEventListener('resize', passend);
+  kaart.on('resize', passend); // pas opnieuw in als het kaartvak van grootte verandert
 
   L.circleMarker(middelpunt, { radius: 7, color: '#fff', weight: 2, fillColor: '#071f38', fillOpacity: 1, interactive: false })
     .bindTooltip('Dentergem', { permanent: true, direction: 'right', offset: [6, 0] })
     .addTo(kaart);
 
-  // Gemeenten: groen als hun midden binnen de straal ligt; de naam verschijnt bij aanwijzen of aantikken
+  // Gemeenten uit de lijst naast de kaart (index.html) kleuren groen, samen met Dentergem zelf.
+  // De naam verschijnt bij aanwijzen of aantikken.
+  const vermeld = new Set(['Dentergem', ...[...document.querySelectorAll('#gemeenten li')].map((li) => li.textContent.trim())]);
   const dikte = innerWidth < 740 ? 0.7 : 1.25;
-  const inBereik = { color: '#071f38', weight: dikte, opacity: 0.7, fillColor: '#37800f', fillOpacity: 0.38 };
-  const buitenBereik = { color: '#071f38', weight: dikte, opacity: 0.25, fillOpacity: 0 };
+  const groen = { color: '#071f38', weight: dikte, opacity: 0.7, fillColor: '#37800f', fillOpacity: 0.45 };
+  const gewoon = { color: '#071f38', weight: dikte, opacity: 0.35, fillOpacity: 0 };
   kaart.createPane('grenzen').style.zIndex = 390; // onder de cirkel
   fetch('assets/gemeenten.json')
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`Gemeentegrenzen: HTTP ${r.status}`))))
@@ -66,13 +68,13 @@ if (window.L) {
         pane: 'grenzen',
         onEachFeature: (gemeente, laag) => {
           const { naam } = gemeente.properties;
-          const binnen = laag.getBounds().getCenter().distanceTo(middelpunt) <= straalKm * 1000;
-          laag.setStyle(binnen ? inBereik : buitenBereik);
-          laag.bindTooltip(binnen ? naam : `${naam} (buiten ons werkgebied)`, { sticky: true });
-          if (binnen) {
+          const isVermeld = vermeld.has(naam);
+          laag.setStyle(isVermeld ? groen : gewoon);
+          laag.bindTooltip(naam, { sticky: true });
+          if (isVermeld) {
             laag.on({
               mouseover: () => laag.setStyle({ fillOpacity: 0.6 }),
-              mouseout: () => laag.setStyle(inBereik),
+              mouseout: () => laag.setStyle(groen),
             });
           }
         },
